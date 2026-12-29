@@ -1,4 +1,7 @@
-import { LavaLamp } from "./AnimatedBack";
+import { lazy, Suspense } from "react";
+const LavaLamp = lazy(() =>
+  import("./AnimatedBack").then(m => ({ default: m.LavaLamp }))
+);
 
 export default function Hero() {
   return (
